@@ -1,6 +1,4 @@
-# CQEngine 위키 (한국어)
-
-이 위키는 `documentation`의 주요 문서를 한국어로 번역한 페이지 모음입니다.
+# CQEngine
 
 ## 시작하기
 

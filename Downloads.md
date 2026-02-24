@@ -1,18 +1,33 @@
-## Maven 프로젝트용 다운로드 ##
-CQEngine은 Maven Central에 있으며, 다음과 같이 Maven 프로젝트에 추가할 수 있습니다:
+## Gradle 프로젝트용 다운로드 ##
+
+CQEngine은 Maven Central에서 배포되며, Gradle에서는 다음과 같이 추가할 수 있습니다.
+
+```kotlin
+dependencies {
+    implementation("io.github.boozilla:cqengine:3.6.1")
+}
 ```
+
+최신 버전은 [ReleaseNotes](ReleaseNotes)에서 확인하세요.
+
+## Maven 프로젝트용 다운로드 ##
+
+Maven에서는 다음과 같이 추가할 수 있습니다.
+
+```xml
 <dependency>
-    <groupId>com.googlecode.cqengine</groupId>
+    <groupId>io.github.boozilla</groupId>
     <artifactId>cqengine</artifactId>
-    <version>x.x.x</version>
+    <version>3.6.1</version>
 </dependency>
 ```
-최신 버전 번호는 [ReleaseNotes](ReleaseNotes)에서 확인하세요.
 
 ## Non-Maven 프로젝트용 다운로드 ##
-Non-Maven 프로젝트를 위해 [maven-shade-plugin](http://maven.apache.org/plugins/maven-shade-plugin/)으로 빌드된 버전이 제공됩니다. 이 버전에는 CQEngine과 자체 의존성이 모두 하나의 jar 파일("-all"로 끝남)로 패키징되어 있습니다.
 
-Maven Central에서 "-all.jar" 파일을 [여기](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22com.googlecode.cqengine%22%20AND%20a%3A%22cqengine%22)에서 다운로드할 수 있습니다.
+Non-Maven 프로젝트를 위해 [maven-shade-plugin](http://maven.apache.org/plugins/maven-shade-plugin/)으로 빌드된 버전이 제공됩니다.
+이 버전에는 CQEngine과 자체 의존성이 하나의 jar 파일(`-all`)로 패키징됩니다.
+
+Maven Central에서 `-all.jar` 파일을 [여기](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22io.github.boozilla%22%20AND%20a%3A%22cqengine%22)에서 확인할 수 있습니다.
 
 ## 다운로드 통계 (2014년 12월 기준) ##
 

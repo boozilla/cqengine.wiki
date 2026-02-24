@@ -1,5 +1,16 @@
 # CQEngine 릴리스 노트 #
 
+## 버전 3.6.1 - 2026-02-24 ###
+  * 빌드/배포 스크립트를 Gradle 기반으로 정리했습니다.
+  * 퍼블리시 좌표를 아래와 같이 명확히 고정했습니다.
+    * Group: `io.github.boozilla`
+    * Artifact: `cqengine`
+  * 문서 배포 경로를 위키 기준으로 정리했습니다(README/위키 링크 동기화).
+  * 소스 트리 경로를 `src` 기준으로 정리했습니다(기존 `code/src` 경로 참조 제거).
+  * **호환성 참고**
+    * 패키지명(`com.googlecode.cqengine`)은 기존과 동일합니다.
+    * 의존성 좌표는 `io.github.boozilla:cqengine`를 사용해야 합니다.
+
 ## 버전 3.6.0 - 2021-01-15 ###
   * 결과 정렬 시 성능이 개선되었습니다(잠재적으로 최대 5-6배). 기여해 주신 @voldyman 님께 감사드립니다.
     * 성능 분석은 pull request https://github.com/npgall/cqengine/pull/273 를 참고하세요.

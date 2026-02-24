@@ -4,8 +4,6 @@
 
 ## 시작하기
 
-- [다운로드](Downloads)
-- [릴리스 노트](ReleaseNotes)
 - [JavaDocs](JavaDocs)
 
 ## 핵심 개념

@@ -1,7 +1,6 @@
-- [Home](Home)
-
 ## 시작하기
 
+- [Home](Home)
 - [JavaDocs](JavaDocs)
 
 ## 핵심 개념

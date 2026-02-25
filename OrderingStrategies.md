@@ -11,7 +11,7 @@
 ## 정렬 전략: _index_ ##
 _index_ 정렬 전략은 결과를 정렬해야 하는 속성의 인덱스를 CQEngine이 검색 구동용으로 사용하도록 합니다. 검색에는 다른 인덱스를 사용하지 않지만, 이후에 결과를 정렬할 필요가 없습니다.
 
-이 전략은 아래 _모범 사례(Best Practices)_ 에서 설명하는 것처럼 [EngineThresholds.INDEX_ORDERING_SELECTIVITY](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/option/EngineThresholds.html#INDEX_ORDERING_SELECTIVITY)를 설정해 활성화할 수 있습니다.
+이 전략은 아래 _모범 사례(Best Practices)_ 에서 설명하는 것처럼 [EngineThresholds.INDEX_ORDERING_SELECTIVITY](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/option/EngineThresholds.html#INDEX_ORDERING_SELECTIVITY)를 설정해 활성화할 수 있습니다.
 
 특정 속성에서 _index_ 정렬 전략을 지원하기 위해 필요한 인덱스 집합은, 속성 타입에 따라 달라집니다:
   * `SimpleAttribute`(컬렉션의 모든 객체에 대해 정확히 하나의 값을 반환하는 속성 타입)의 경우:
@@ -23,7 +23,7 @@ _index_ 정렬 전략은 결과를 정렬해야 하는 속성의 인덱스를 CQ
       * 이들 속성 타입은 컬렉션의 모든 객체가 해당 타입 속성 값을 최소 하나 이상 제공한다는 보장이 없으므로, 단일 인덱스로는 충분하지 않습니다.
       * 예를 들어 결과를 `Car.FEATURES` 속성으로 정렬해야 하는데 컬렉션의 모든 차량이 특수 기능을 가진 것은 아니라면, 그런 객체들은 `Car.FEATURES` 인덱스에서 누락됩니다.
 
-다음은 `MultiValueAttribute`에서 _index_ 정렬 전략을 활성화하는 예시입니다(전체 소스는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/examples/ordering/IndexOrderingDemo.java)):
+다음은 `MultiValueAttribute`에서 _index_ 정렬 전략을 활성화하는 예시입니다(전체 소스는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/examples/ordering/IndexOrderingDemo.java)):
 
 ```java
 public static void main(String[] args) {
@@ -51,7 +51,7 @@ public static void main(String[] args) {
 
 _index_ 정렬 전략은 CQEngine이 결과 정렬 기준이 되는 속성 인덱스(사용 가능할 때)를 사용해 검색을 수행하도록 강제합니다.
 * 이 전략은 결과를 시계열(예: 최신순)로 정렬해야 하고, 쿼리와 일치하는 객체가 정렬용 인덱스에 연속적으로 저장되는 경우 유용할 수 있습니다.
-  * 따라서 **[Partial Indexes](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/index/support/PartialIndex.html)는 인덱스 가속 정렬에서 매우 유용할 수 있습니다**. _어떤 쿼리와 일치하는 객체만 저장하도록 구성할 수 있기 때문_ 입니다.
+  * 따라서 **[Partial Indexes](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/index/support/PartialIndex.html)는 인덱스 가속 정렬에서 매우 유용할 수 있습니다**. _어떤 쿼리와 일치하는 객체만 저장하도록 구성할 수 있기 때문_ 입니다.
 * 또한 쿼리가 컬렉션의 큰 비율과 일치할 때도 이 전략이 타당합니다. 이후에 컬렉션의 큰 비율을 정렬할 필요를 줄여주기 때문입니다.
 
 _materialize_ 정렬 전략은 CQEngine이 다른 인덱스를 사용해 쿼리와 일치하는 객체를 찾고, 그 결과를 이후에 정렬하도록 합니다.

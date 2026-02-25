@@ -1,12 +1,12 @@
 # CQEngine의 트랜잭션 격리(MVCC) #
 
-CQEngine 2.0부터 [Multi-Version Concurrency Control](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)(MVCC)이 지원되며, [TransactionalIndexedCollection](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/TransactionalIndexedCollection.html)을 통해 기본적으로 [READ\_COMMITTED 트랜잭션 격리](http://en.wikipedia.org/wiki/Isolation_%28database_systems%29)를 제공합니다.
+CQEngine 2.0부터 [Multi-Version Concurrency Control](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)(MVCC)이 지원되며, [TransactionalIndexedCollection](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/TransactionalIndexedCollection.html)을 통해 기본적으로 [READ\_COMMITTED 트랜잭션 격리](http://en.wikipedia.org/wiki/Isolation_%28database_systems%29)를 제공합니다.
 
 트랜잭션은 컬렉션에 추가할 객체 집합과 컬렉션에서 제거할 객체 집합으로 구성됩니다. 이 둘 중 하나는 비어 있을 수 있으므로, 객체의 대량 원자적 추가 및 원자적 제거를 지원합니다. 그리고 두 집합이 모두 비어 있지 않다면, 컬렉션 내 객체의 대량 원자적 교체를 지원합니다.
 
 읽기 스레드는 트랜잭션이 전체 단위로 적용된 일관된 컬렉션 버전을 보게 됨이 보장됩니다. 읽기는 lock-free이지만 쓰기는 직렬화됩니다. 이 기능을 사용할 때는 `ResultSet`에 대해 `close()`를 호출해야 합니다.
 
-사용 예시(소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/examples/transactions/TransactionalIndexedCollectionDemo.java)):
+사용 예시(소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/examples/transactions/TransactionalIndexedCollectionDemo.java)):
 ```java
 // Create example Car objects...
 Car car1 = CarFactory.createCar(1); // "Ford Fusion"
@@ -44,11 +44,11 @@ finally {
 
 ## 동일 객체를 원자적으로 교체하기 ##
 
-기존 객체를 실질적으로 _동일한 객체_의 새 버전으로 교체하려면, [JavaDoc](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/TransactionalIndexedCollection.html)에서 설명하듯 객체에 숨겨진 버전 필드를 추가해야 합니다.
+기존 객체를 실질적으로 _동일한 객체_의 새 버전으로 교체하려면, [JavaDoc](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/TransactionalIndexedCollection.html)에서 설명하듯 객체에 숨겨진 버전 필드를 추가해야 합니다.
 
 # MVCC 없이 트랜잭션 격리 #
 
-_**이 섹션은 주로 `TransactionalIndexedCollection`과 MVCC 지원이 없던 CQEngine 2.0 이전 버전에 해당합니다. 다만 여기의 내용은 여전히 유효하며, CQEngine의 내부 동시성 모델을 이해하는 데 도움이 될 수 있습니다. 특히 다른 비트랜잭션 [IndexedCollection 구현](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/package-summary.html)을 사용할 때 유용합니다.**_
+_**이 섹션은 주로 `TransactionalIndexedCollection`과 MVCC 지원이 없던 CQEngine 2.0 이전 버전에 해당합니다. 다만 여기의 내용은 여전히 유효하며, CQEngine의 내부 동시성 모델을 이해하는 데 도움이 될 수 있습니다. 특히 다른 비트랜잭션 [IndexedCollection 구현](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/package-summary.html)을 사용할 때 유용합니다.**_
 
 CQEngine은 기본적으로 lock-free 읽기를 제공합니다.
 

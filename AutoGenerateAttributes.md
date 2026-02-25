@@ -4,7 +4,7 @@ CQEngine는 속성을 자동 생성하는 두 가지 방법을 제공합니다: 
 
 # AttributeBytecodeGenerator #
 
-다음 예제는 [AttributeBytecodeGenerator](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/codegen/AttributeBytecodeGenerator.html)를 사용해 속성 바이트코드를 자동으로 생성한 뒤, 런타임 쿼리에서 생성된 속성을 사용하는 방법을 보여줍니다.
+다음 예제는 [AttributeBytecodeGenerator](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/codegen/AttributeBytecodeGenerator.html)를 사용해 속성 바이트코드를 자동으로 생성한 뒤, 런타임 쿼리에서 생성된 속성을 사용하는 방법을 보여줍니다.
 
 ```java
 package com.googlecode.cqengine.examples.codegen;
@@ -47,7 +47,7 @@ public class GenerateAttributeByteCode {
 ```
 
 # AttributeSourceGenerator #
-CQEngine는 [AttributeSourceGenerator](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/codegen/AttributeSourceGenerator.html)도 제공합니다. 이 생성기는 대상 클래스를 입력받아, 그 클래스의 필드에 접근하는 CQEngine 속성의 소스 코드를 자동으로 생성할 수 있습니다.
+CQEngine는 [AttributeSourceGenerator](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/codegen/AttributeSourceGenerator.html)도 제공합니다. 이 생성기는 대상 클래스를 입력받아, 그 클래스의 필드에 접근하는 CQEngine 속성의 소스 코드를 자동으로 생성할 수 있습니다.
 
 속성 소스 코드는 대상 클래스에 복사하여 붙여넣기하기 위한 용도로 생성할 수도 있고, 별도의 companion 클래스에 생성할 수도 있습니다.
 

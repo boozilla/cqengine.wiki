@@ -15,9 +15,9 @@ CQEngine의 조회 성능(지연 시간)을 두 가지 반복 방식인 _단순 
 
 테스트는 추가로 _"CQEngine 통계(CQEngine Statistics)"_ 지연 시간도 측정합니다. 이는 CQEngine이 가속된 `ResultSet.size()` 메서드를 이용해 쿼리와 일치할 _예정인_ 객체 수를 얼마나 빠르게 계산할 수 있는지를 뜻합니다. 이 메서드는 테스트 케이스에 따라, 인덱스에 포함된 통계를 바탕으로 객체 수를 매우 빠르게 계산할 수 있습니다.
 
-클래스 [Car (소스)](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/testutil/Car.java)는 `carId`, `manufacturer`, `model`, `color`, `doors`, `price` 필드에 대한 CQEngine 속성이 정의된 단순 불변 객체입니다.
+클래스 [Car (소스)](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/Car.java)는 `carId`, `manufacturer`, `model`, `color`, `doors`, `price` 필드에 대한 CQEngine 속성이 정의된 단순 불변 객체입니다.
 
-클래스 [CarFactory (소스)](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/testutil/CarFactory.java)는 임의 크기의 차량 컬렉션을 생성하는 메서드를 포함합니다. 이 메서드는 10개의 템플릿 집합으로 컬렉션을 만듭니다. 첫 번째 차량은 Ford Focus, 두 번째는 Ford Fusion이며 이런 식으로 이어집니다. 메서드는 생성하는 모든 차량에 대해 단조 증가하는 고유 `carId`를 부여합니다. 10대보다 많은 차량이 요청되면 템플릿 순환을 다시 시작합니다. 따라서 0번 차량과 10번 차량은 모두 Ford Focus이고, 1번 차량과 11번 차량은 모두 Ford Fusion입니다.
+클래스 [CarFactory (소스)](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/CarFactory.java)는 임의 크기의 차량 컬렉션을 생성하는 메서드를 포함합니다. 이 메서드는 10개의 템플릿 집합으로 컬렉션을 만듭니다. 첫 번째 차량은 Ford Focus, 두 번째는 Ford Fusion이며 이런 식으로 이어집니다. 메서드는 생성하는 모든 차량에 대해 단조 증가하는 고유 `carId`를 부여합니다. 10대보다 많은 차량이 요청되면 템플릿 순환을 다시 시작합니다. 따라서 0번 차량과 10번 차량은 모두 Ford Focus이고, 1번 차량과 11번 차량은 모두 Ford Fusion입니다.
 
 따라서 차량 컬렉션 구성 통계는 다음과 같습니다:
 
@@ -31,7 +31,7 @@ CQEngine의 조회 성능(지연 시간)을 두 가지 반복 방식인 _단순 
 
 벤치마크는 100,000대 차량 컬렉션을 생성하므로, 예를 들어 그중 30,000대는 Ford 제조 차량이며, 10,000대는 정확히 Ford Focus 모델이고, 이들은 컬렉션 전체에 고르게 분포합니다.
 
-벤치마크는 OS X 10.7.4 및 Java 1.6.0\_26이 실행되는 1.8GHz Intel Core i7 Apple 머신에서 수행되었습니다. 모든 벤치마크는 워밍업으로 10,000회 실행한 뒤, 측정을 위해 다시 10,000회 실행했습니다. 각 측정 전에 가비지 컬렉션을 수행했습니다. 벤치마크 프레임워크 로직의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/testutil/)와 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/BenchmarkRunner.java)에서 확인할 수 있습니다. 개별 테스트 소스 코드는 아래 각 테스트 항목에서 참조합니다.
+벤치마크는 OS X 10.7.4 및 Java 1.6.0\_26이 실행되는 1.8GHz Intel Core i7 Apple 머신에서 수행되었습니다. 모든 벤치마크는 워밍업으로 10,000회 실행한 뒤, 측정을 위해 다시 10,000회 실행했습니다. 각 측정 전에 가비지 컬렉션을 수행했습니다. 벤치마크 프레임워크 로직의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/)와 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/BenchmarkRunner.java)에서 확인할 수 있습니다. 개별 테스트 소스 코드는 아래 각 테스트 항목에서 참조합니다.
 
 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/benchmark-results.ods)에서 확인할 수 있습니다.
 
@@ -55,7 +55,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `equal(Car.CAR_ID, 500)`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE carId = 500`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/UniqueIndex_CarId.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/UniqueIndex_CarId.java)
 
 **벤치마크 결과**
 
@@ -78,7 +78,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `equal(Car.MANUFACTURER, "Ford")`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE manufacturer = 'Ford'`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/HashIndex_ManufacturerFord.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/HashIndex_ManufacturerFord.java)
 
 **벤치마크 결과**
 
@@ -101,7 +101,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `equal(Car.MODEL, "Focus")`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE model = 'Focus'`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/HashIndex_ModelFocus.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/HashIndex_ModelFocus.java)
 
 **벤치마크 결과**
 
@@ -125,7 +125,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
   * CQEngine 쿼리: `between(Car.PRICE, 3000.0, true, 4000.0, false)`
     * _참고: true = 포함, false = 제외_
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE price >= 3000.0 AND price < 4000.0`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/NavigableIndex_PriceBetween.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/NavigableIndex_PriceBetween.java)
 
 **벤치마크 결과**
 
@@ -148,7 +148,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `startsWith(Car.MODEL, "P")`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE model LIKE 'P%'`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/RadixTreeIndex_ModelStartsWithP.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/RadixTreeIndex_ModelStartsWithP.java)
 
 **벤치마크 결과**
 
@@ -171,7 +171,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `contains(Car.MODEL, "g")`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE model LIKE '%g%'`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/SuffixTreeIndex_ModelContainsG.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/SuffixTreeIndex_ModelContainsG.java)
 
 **벤치마크 결과**
 
@@ -194,7 +194,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
   * CQEngine 쿼리: `equal(Car.MODEL, "Focus")`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE model = 'Focus'`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/NoIndexes_ModelFocus.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/NoIndexes_ModelFocus.java)
 
 **벤치마크 결과**
 
@@ -239,7 +239,7 @@ WHERE
     AND color = 'blue'
     AND doors = 3
 ```
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/NonOptimalIndexes_ManufacturerToyotaColorBlueDoorsThree.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/NonOptimalIndexes_ManufacturerToyotaColorBlueDoorsThree.java)
 
 **벤치마크 결과**
 
@@ -260,7 +260,7 @@ WHERE
 
 이 예시는 위 비최적 인덱스 예시와 _동일한 쿼리_ 에 대해 **최적** 인덱스를 추가했을 때의 성능 향상을 보여줍니다. 이 쿼리는 10,000대 차량과 일치하며, 100,000대 컬렉션의 10%입니다.
 
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/CompoundIndex_ManufacturerToyotaColorBlueDoorsThree.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/CompoundIndex_ManufacturerToyotaColorBlueDoorsThree.java)
 
 **벤치마크 결과**
 
@@ -299,7 +299,7 @@ WHERE
     AND color = 'blue'
     AND doors <> 3
 ```
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/StandingQueryIndex_ManufacturerToyotaColorBlueDoorsNotFive.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/StandingQueryIndex_ManufacturerToyotaColorBlueDoorsNotFive.java)
 
 **벤치마크 결과**
 
@@ -322,7 +322,7 @@ WHERE
 
   * CQEngine 쿼리: `equal(Car.CAR_ID, 501)`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE carId = 501`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/Quantized_HashIndex_CarId.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/Quantized_HashIndex_CarId.java)
 
 **벤치마크 결과**
 
@@ -345,7 +345,7 @@ WHERE
 
   * CQEngine 쿼리: `between(Car.CAR_ID, 500, 502)`
   * SQL 동등 쿼리: `SELECT * FROM cars WHERE carId BETWEEN 500 AND 502`
-  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/benchmark/tasks/Quantized_NavigableIndex_CarId.java)
+  * 소스 코드: [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/tasks/Quantized_NavigableIndex_CarId.java)
 
 **벤치마크 결과**
 
@@ -364,7 +364,7 @@ WHERE
 
 위 벤치마크는 객체 조회 시 CQEngine 성능을 측정합니다. 이 섹션은 객체에 인덱스를 처음 구축할 때 CQEngine의 성능과 오버헤드를 측정합니다.
 
-이 벤치마크의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/indexingbenchmark/)에서 확인할 수 있습니다. 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/indexing-benchmark-results.ods)에서 확인할 수 있습니다.
+이 벤치마크의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/indexingbenchmark/)에서 확인할 수 있습니다. 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/indexing-benchmark-results.ods)에서 확인할 수 있습니다.
 
 이 벤치마크는 위 방법론 섹션과 동일한 방법으로, 같은 1.8GHz Apple 머신에서 수행되었습니다.
 

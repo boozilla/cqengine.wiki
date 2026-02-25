@@ -23,7 +23,7 @@ CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와
 2. [벤치마크](Benchmark)로 성능 감각 확인
 3. [정렬 전략](OrderingStrategies)과 [병합 전략](MergeStrategies)으로 실행 전략 파악
 4. [트랜잭션 격리(MVCC)](TransactionIsolation)로 동시성 모델 점검
-5. 필요 시 [JavaDocs](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/index.html)에서 API 세부 확인
+5. 필요 시 [JavaDocs](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/index.html)에서 API 세부 확인
 
 ## 구현 전 체크리스트
 

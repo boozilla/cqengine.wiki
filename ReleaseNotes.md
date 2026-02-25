@@ -1,15 +1,23 @@
 # CQEngine 릴리스 노트 #
 
 ## 버전 3.6.1 - 2026-02-25 ###
-  * 빌드/배포 스크립트를 Gradle 기반으로 정리했습니다.
-  * 퍼블리시 좌표를 아래와 같이 명확히 고정했습니다.
+  * Maven 빌드 체계를 Gradle로 전환했습니다.
+    * `build.gradle.kts`, `settings.gradle.kts`, Gradle Wrapper를 도입했습니다.
+    * CI/Release 워크플로우를 Gradle 태스크 기반으로 재구성했습니다.
+  * 릴리즈 파이프라인을 개선했습니다.
+    * `workflow_dispatch` 입력(`version`, `branch`)을 지원합니다.
+    * `.github/scripts/bump-version.sh`를 추가해 버전 반영/태그 생성을 자동화했습니다.
+  * 호환성/품질을 정비했습니다.
+    * Gradle toolchain은 JDK 17을 사용하고, 라이브러리 바이트코드 타겟은 Java 8(`--release 8`)을 유지합니다.
+    * ANTLR deprecated API(`ANTLRInputStream`)를 `CharStreams.fromString`으로 교체했습니다.
+    * varargs API에 `@SafeVarargs`를 적용했습니다.
+  * 퍼블리시 좌표를 아래와 같이 고정했습니다.
     * Group: `io.github.boozilla`
     * Artifact: `cqengine`
-  * 문서 배포 경로를 위키 기준으로 정리했습니다(README/위키 링크 동기화).
-  * 소스 트리 경로를 `src` 기준으로 정리했습니다(기존 `code/src` 경로 참조 제거).
   * **호환성 참고**
     * 패키지명(`com.googlecode.cqengine`)은 기존과 동일합니다.
     * 의존성 좌표는 `io.github.boozilla:cqengine`를 사용해야 합니다.
+    * 현재 릴리즈 아티팩트는 `cqengine-<version>.jar`, `-sources.jar`, `-javadoc.jar`입니다(`-all.jar` 미제공).
 
 ## 버전 3.6.0 - 2021-01-15 ###
   * 결과 정렬 시 성능이 개선되었습니다(잠재적으로 최대 5-6배). 기여해 주신 @voldyman 님께 감사드립니다.
@@ -22,7 +30,7 @@
     * 요약하면, 애플리케이션에서 결과 중복 제거가 필요하다면 이를 명시적으로 요청해야 합니다(항상 그렇게 권장해 온 [documentation](DeduplicationStrategies) 참고).
  
 ## 버전 3.5.0 - 2020-03-29 ###
-  * 인덱스에서 메타데이터에 접근하기 위한 고수준 API인 [MetadataEngine API](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/metadata/MetadataEngine.html)를 추가했습니다.
+  * 인덱스에서 메타데이터에 접근하기 위한 고수준 API인 [MetadataEngine API](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/metadata/MetadataEngine.html)를 추가했습니다.
     * `IndexedCollection.getMetadataEngine()`를 통해 접근할 수 있습니다.
     * 지원 항목:
       * 빈도 분포(각 속성 값의 개수)
@@ -32,7 +40,7 @@
       * 인덱스에서 속성 값 x와 y 사이의 속성 값과 연관 객체의 스트림 조회
       * 고유 키 개수(인덱스에 고유 속성 값이 몇 개인지)
       * 특정 키의 개수(특정 속성 값과 일치하는 객체가 몇 개인지)
-  * "[comparative queries](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/ComparativeQuery.html)" 지원을 추가했습니다.
+  * "[comparative queries](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/ComparativeQuery.html)" 지원을 추가했습니다.
     * 이는 컬렉션 내 객체들을 서로 비교해야만 답할 수 있는 쿼리 유형입니다.
     * 포함된 comparative query:
       * `LongestPrefix` - 주어진 질의어에 대해 컬렉션에 저장된 가장 긴 접두사를 찾습니다.
@@ -101,7 +109,7 @@
   * 이로 인해 on-heap persistence를 사용하고 CQEngine을 Java 8 이하에서 실행하는 경우 `IndexedCollection.update()` 및 `removeAll()` 메서드 성능이 개선될 수 있습니다.
     
 ### 버전 2.12.0 - 2017-07-18 ###
-  * 선택적 [`@PersistenceConfig`](https://github.com/boozilla/cqengine/blob/master/src/main/java/com/googlecode/cqengine/persistence/support/serialization/PersistenceConfig.java) 어노테이션을 통해 persistence를 설정할 수 있는 지원을 추가했습니다.
+  * 선택적 [`@PersistenceConfig`](https://github.com/boozilla/cqengine/blob/main/src/main/java/com/googlecode/cqengine/persistence/support/serialization/PersistenceConfig.java) 어노테이션을 통해 persistence를 설정할 수 있는 지원을 추가했습니다.
     * `PersistenceConfig.polymorphic` - 직렬화된 객체와 함께 클래스 이름도 저장하도록 CQEngine을 설정하여, 상속 계층 내 여러 객체 타입이 혼합된 persisted collection을 허용합니다.
     * `PersistenceConfig.serializer` - CQEngine이 사용하는 기본 serializer를 재정의할 수 있습니다.
     * serializer는 이제 CQEngine 내부 구현과 분리되었으며, 위 메커니즘을 통해 일부 고급 사용 사례에 맞게 재정의할 수 있습니다.
@@ -162,26 +170,26 @@
 ### 버전 2.7.0 - 2016-07-13 ###
   * CQEngine이 이제 Partial Index를 지원합니다.
     * 다음과 같은 새 인덱스가 제공됩니다.
-      * [PartialDiskIndex](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/index/disk/PartialDiskIndex.html)
-      * [PartialOffHeapIndex](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/index/offheap/PartialOffHeapIndex.html)
-      * [PartialNavigableIndex](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/index/navigable/PartialNavigableIndex.html)
+      * [PartialDiskIndex](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/index/disk/PartialDiskIndex.html)
+      * [PartialOffHeapIndex](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/index/offheap/PartialOffHeapIndex.html)
+      * [PartialNavigableIndex](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/index/navigable/PartialNavigableIndex.html)
     * Partial Index는 일반 인덱스와 유사하며 동일한 기능을 제공하지만, 인덱스에 저장될 객체를 _filter query_ 와 일치하는 객체로 제한하는 임의의 _filter query_ 로도 구성됩니다.
-    * CQEngine은 쿼리에서 참조한 속성에 대한 partial index가 존재하고, *그리고* 쿼리와 일치할 객체 집합이 partial index의 _filter query_ 와 일치할 객체 집합의 논리적 부분집합일 때 partial index를 사용해 쿼리를 가속합니다. 자세한 내용은 [PartialIndex](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/index/support/PartialIndex.html)를 참고하세요.
+    * CQEngine은 쿼리에서 참조한 속성에 대한 partial index가 존재하고, *그리고* 쿼리와 일치할 객체 집합이 partial index의 _filter query_ 와 일치할 객체 집합의 논리적 부분집합일 때 partial index를 사용해 쿼리를 가속합니다. 자세한 내용은 [PartialIndex](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/index/support/PartialIndex.html)를 참고하세요.
     * 따라서 partial index는 전체 컬렉션을 인덱싱하는 오버헤드 없이 컬렉션의 "흥미로운 부분집합"에 대한 쿼리를 가속합니다.
     * Partial index는 비-partial index보다 저장 공간 또는 메모리를 덜 사용하며, 쿼리와 무관한 항목이 더 적게 포함되므로 더 나은 쿼리 성능을 제공할 수도 있습니다.
     * Partial index는 [index-accelerated ordering](OrderingStrategies)과 함께 사용할 때 특히 유용합니다. 주어진 filter query와 일치하는 결과를 주어진 속성 기준으로 미리 정렬된 순서로 저장할 수 있으므로, 런타임에 해당 쿼리 결과를 해당 속성으로 정렬해 요청할 때 post-filtering/post-sorting 없이 partial index가 빠르게 응답할 수 있습니다.
   * 새로운 persistence 유형: WrappingPersistence
     * WrappingPersistence는 객체 복사 없이 임의의 Java collection을 CQEngine IndexedCollection으로 감쌀 수 있습니다.
     * 기존 컬렉션에서 쿼리를 실행하거나 인덱스를 구축하는 편리한 방법이 될 수 있습니다.
-    * 다만 동시성 지원 및 기반 컬렉션의 성능과 관련된 몇 가지 주의사항이 있으므로 자세한 내용은 [WrappingPersistence](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/persistence/wrapping/WrappingPersistence.html)를 참고하세요.
+    * 다만 동시성 지원 및 기반 컬렉션의 성능과 관련된 몇 가지 주의사항이 있으므로 자세한 내용은 [WrappingPersistence](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/persistence/wrapping/WrappingPersistence.html)를 참고하세요.
   * `IndexedCollection<Map>`에 대한 새로운 지원(POJO 대신 동적 Map을 사용하는 IndexedCollection)
-    * [QueryFactory.mapAttribute()](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/QueryFactory.html#mapAttribute-K-java.lang.Class-)는 이러한 map의 엔트리 값을 읽는 속성을 동적으로 생성할 수 있습니다.
-    * [QueryFactory.mapEntity()](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/QueryFactory.html#mapEntity-java.util.Map-)와 [QueryFactory.primaryKeyedMapEntity()](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/QueryFactory.html#primaryKeyedMapEntity-java.util.Map-java.lang.Object-)는 이러한 map을 감싸서 일반 map보다 더 나은 쿼리 성능을 낼 수 있도록 동등성/equality 및 hashCode 계산을 가속하는 최적화된 map으로 변환할 수 있습니다.
+    * [QueryFactory.mapAttribute()](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/QueryFactory.html#mapAttribute-K-java.lang.Class-)는 이러한 map의 엔트리 값을 읽는 속성을 동적으로 생성할 수 있습니다.
+    * [QueryFactory.mapEntity()](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/QueryFactory.html#mapEntity-java.util.Map-)와 [QueryFactory.primaryKeyedMapEntity()](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/QueryFactory.html#primaryKeyedMapEntity-java.util.Map-java.lang.Object-)는 이러한 map을 감싸서 일반 map보다 더 나은 쿼리 성능을 낼 수 있도록 동등성/equality 및 hashCode 계산을 가속하는 최적화된 map으로 변환할 수 있습니다.
     * pull request #68을 통해 기여해 주신 Chris Kimpton 님께 감사드립니다.
   * CQEngine이 이제 OSGi와 호환됩니다.
     * pull request #72를 통해 기여해 주신 Eduardo Fernández León 님께 감사드립니다.
   * `TransactionalIndexedCollection`의 MVCC 알고리즘을 개선하여 write path의 race condition을 방지했습니다(issue #69).
-  * 인덱스가 구현하는 내부 인터페이스를 약간 업데이트하여 [ObjectSet](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/persistence/support/ObjectSet.html) 추상화를 도입했습니다. 이를 통해 인덱싱 작업 중 인덱스가 사용하는 iterator 및 리소스를, 인덱싱 완료 후 일괄 해제하는 대신 더 이른 시점에 해제할 수 있습니다.
+  * 인덱스가 구현하는 내부 인터페이스를 약간 업데이트하여 [ObjectSet](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/persistence/support/ObjectSet.html) 추상화를 도입했습니다. 이를 통해 인덱싱 작업 중 인덱스가 사용하는 iterator 및 리소스를, 인덱싱 완료 후 일괄 해제하는 대신 더 이른 시점에 해제할 수 있습니다.
 
 ### 버전 2.6.0 - 2016-05-17 ###
   * 유지보수 릴리스.
@@ -209,9 +217,9 @@
       * 이는 OffHeapIndex가 의존하는 SQLite의 한계입니다.
     * 그럼에도 OffHeapIndex의 잠금 지원은 개선되었습니다. 이전에는 이 인덱스 사용 중 쓰기 스레드가 예외를 받았지만, 이제는 쓰기가 투명하게 읽기 완료를 기다립니다.
   * CompositePersistence 및 플러그형 persistence 구현
-    * CQEngine은 이제 임의의 [Persistence](https://github.com/boozilla/cqengine/blob/master/src/main/java/com/googlecode/cqengine/persistence/Persistence.java) 구현을 사용하는 커스텀 인덱스를 매끄럽게 플러그인할 수 있습니다.
-    * 서로 다른 persistence 유형은 [CompositePersistence](https://github.com/boozilla/cqengine/blob/master/src/main/java/com/googlecode/cqengine/persistence/composite/CompositePersistence.java) 클래스로 조합할 수 있습니다.
-    * [ObjectStore](https://github.com/boozilla/cqengine/blob/master/src/main/java/com/googlecode/cqengine/persistence/support/ObjectStore.java)라는 새로운 추상화를 통해, 컬렉션 자체를 분산 캐시나 외부 데이터베이스 위에 지속화하면서도 기존 인덱스와 통합할 수 있습니다.
+    * CQEngine은 이제 임의의 [Persistence](https://github.com/boozilla/cqengine/blob/main/src/main/java/com/googlecode/cqengine/persistence/Persistence.java) 구현을 사용하는 커스텀 인덱스를 매끄럽게 플러그인할 수 있습니다.
+    * 서로 다른 persistence 유형은 [CompositePersistence](https://github.com/boozilla/cqengine/blob/main/src/main/java/com/googlecode/cqengine/persistence/composite/CompositePersistence.java) 클래스로 조합할 수 있습니다.
+    * [ObjectStore](https://github.com/boozilla/cqengine/blob/main/src/main/java/com/googlecode/cqengine/persistence/support/ObjectStore.java)라는 새로운 추상화를 통해, 컬렉션 자체를 분산 캐시나 외부 데이터베이스 위에 지속화하면서도 기존 인덱스와 통합할 수 있습니다.
   * 오프힙/디스크 persistence의 쿼리 성능 개선
     * 이전에는 CQEngine이 항상 인덱스를 사용해 가장 작은 후보 객체 집합을 찾고, 그다음 즉시 필터링(on-the-fly filtering)으로 최종 일치 객체 집합으로 축소했습니다.
       * 이는 회고적으로 "default merge strategy"로 알려져 있습니다.

@@ -50,7 +50,7 @@ CQEngine은 다음 알고리즘으로 이를 구현합니다(반복 중 lazy eva
 
 **참고 사항**
 
-  * _주어진 `or` 쿼리에서 매칭 집합들이 **disjoint**(서로소)임을 알고 있다면_, _쿼리 조각 수준에서 logical elimination을 비활성화할 수 있습니다_. 이 경우 `Or` 쿼리 클래스의 [this](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/logical/Or.html#Or(java.util.Collection,%20boolean)) 생성자를 사용하세요.
+  * _주어진 `or` 쿼리에서 매칭 집합들이 **disjoint**(서로소)임을 알고 있다면_, _쿼리 조각 수준에서 logical elimination을 비활성화할 수 있습니다_. 이 경우 `Or` 쿼리 클래스의 [this](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/logical/Or.html#Or(java.util.Collection,%20boolean)) 생성자를 사용하세요.
 
   * _`in` 유형 쿼리_(`or(equal(..), equal(..))`와 동등)에서는 _기본적으로 logical elimination이 비활성화_됩니다. `in` 쿼리에 제공되는 값들은 모두 동일한 속성을 가리키므로, 애플리케이션이 동일 속성에 대한 중복 값을 가진 잘못된 쿼리를 넣지 않도록 처리한다고 가정하기 때문입니다. 단, `MultiValueAttribute`는 이 동작을 복잡하게 만들 수 있습니다. `in` 유형 쿼리에서 logical deduplication 비활성화를 피하려면, 중첩된 `or(equal(..), ...)` 쿼리로 구성하세요.
 

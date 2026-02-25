@@ -6,7 +6,7 @@
 
 ## SQL EXISTS ##
 Cars 컬렉션과 Garages 컬렉션이 있을 때, 컨버터블이거나 선루프가 있는 차 중 특정 도시의 정비소에서 정비 가능한 차를 찾습니다.
-이 예제의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/examples/join/SqlExists.java)에 있습니다.
+이 예제의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/examples/join/SqlExists.java)에 있습니다.
 
 ```java
 package com.googlecode.cqengine.examples.join;
@@ -59,7 +59,7 @@ BMW M3 has a sunroof or is convertible, and can be serviced in Dublin
 
 ## SQL EXISTS 기반 JOIN ##
 Cars 컬렉션과 Garages 컬렉션이 있을 때, 컨버터블이거나 선루프가 있는 차 중 특정 도시의 정비소에서 정비 가능한 차를, 해당 정비소 이름과 함께 찾습니다.
-이 예제의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/examples/join/SqlExistsBasedJoin.java)에 있습니다.
+이 예제의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/examples/join/SqlExistsBasedJoin.java)에 있습니다.
 
 ```java
 package com.googlecode.cqengine.examples.join;
@@ -133,7 +133,7 @@ BMW M3 has a sunroof or is convertible, and can be serviced in Dublin at the fol
 
 하지만 이를 수행하는 방식은 `existsIn()` 쿼리를 중첩하는 것이며, 이 중첩은 원하는 깊이까지 가능하므로 임의 개수의 컬렉션 간 JOIN을 수행할 수 있습니다.
 
-이 예제의 전체 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/master/src/test/java/com/googlecode/cqengine/examples/join/ThreeWayJoin.java)에서 볼 수 있습니다.
+이 예제의 전체 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/examples/join/ThreeWayJoin.java)에서 볼 수 있습니다.
 ```java
 public static void main(String[] args) {
     IndexedCollection<User> users = new ConcurrentIndexedCollection<User>();

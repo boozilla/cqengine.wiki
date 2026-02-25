@@ -26,7 +26,7 @@
 
 **일반적으로 이 방식은 속성이 값을 읽어오는 객체가 Java 힙에 저장되지 않았을 때 가장 좋은 성능을 제공합니다. 보통 IndexedCollection이 오프힙이나 디스크에 있을 때가 이에 해당합니다.**
 
-이 전략은 쿼리 옵션 [EngineFlags.PREFER_INDEX_MERGE_STRATEGY](http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/com/googlecode/cqengine/query/option/EngineFlags.html#PREFER_INDEX_MERGE_STRATEGY)를 지정해 요청할 수 있습니다.
+이 전략은 쿼리 옵션 [EngineFlags.PREFER_INDEX_MERGE_STRATEGY](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/query/option/EngineFlags.html#PREFER_INDEX_MERGE_STRATEGY)를 지정해 요청할 수 있습니다.
 
 이 전략은 쿼리에서 참조된 모든 속성에 대해 인덱스를 사용할 수 있어야 한다는 점에 유의하십시오. 필요한 인덱스가
 없으면 기본 병합 전략이 대신 사용됩니다.

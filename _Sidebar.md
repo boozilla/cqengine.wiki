@@ -1,5 +1,5 @@
 - [Home](Home)
-- <a href="http://htmlpreview.github.io/?http://raw.githubusercontent.com/npgall/cqengine/master/documentation/javadoc/apidocs/index.html" target="_blank" rel="noopener noreferrer">JavaDocs</a>
+- <a href="https://javadoc.io/doc/io.github.boozilla/cqengine/latest/index.html" target="_blank" rel="noopener noreferrer">JavaDocs</a>
 
 ## 핵심 개념
 

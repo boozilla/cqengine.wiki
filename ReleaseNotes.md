@@ -1,23 +1,5 @@
 # CQEngine 릴리스 노트 #
 
-## 버전 3.6.2 - 2026-02-27 ###
-  * Primary Key 기반 컬렉션 동작을 강화했습니다.
-    * PK가 없는 persistence/object store 구성은 명시적으로 거부하고 예외를 반환합니다.
-    * `update`/`remove`/`contains` 경로를 PK 조회 중심으로 정리해 동일 PK 객체 교체 시 일관성을 높였습니다.
-  * `orderBy(...)` 미지정 조회에 기본 PK 정렬을 적용해 결과 순서를 결정적으로 만들었습니다.
-    * 기본 정렬은 PK 오름차순/내림차순 정책을 따릅니다.
-  * 동시성 처리 경로를 개선했습니다.
-    * `ObjectLockingIndexedCollection`의 잠금 단위를 객체 identity에서 PK로 전환했습니다.
-    * `TransactionalIndexedCollection`의 동일 PK 교체 경로를 재정비해 `READ_COMMITTED`/`STRICT_REPLACEMENT` 안정성을 강화했습니다.
-  * SQLite 기반 인덱스/스토리지 정확성을 개선했습니다.
-    * 행 단위 삭제/필터 dedup 로직을 정리했습니다.
-    * identity table을 사용하는 SQLite 저장소는 `user_version=2`를 요구하도록 검증을 강화했습니다.
-  * **호환성 참고**
-    * PK 없이 컬렉션을 구성하거나 `orderBy` 미지정 결과 순서에 의존하던 코드는 동작이 달라질 수 있습니다.
-    * 기존 SQLite 파일이 새 스키마 게이트 조건을 만족하지 않으면 저장소 재구성이 필요할 수 있습니다.
-  * **업그레이드 가이드**
-    * 자세한 전환 절차는 [3.6.2 업그레이드 가이드](UpgradeGuide-3.6.2)를 참고하세요.
-
 ## 버전 3.6.1 - 2026-02-25 ###
   * Maven 빌드 체계를 Gradle로 전환했습니다.
     * `build.gradle.kts`, `settings.gradle.kts`, Gradle Wrapper를 도입했습니다.

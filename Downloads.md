@@ -4,7 +4,7 @@ CQEngine은 Maven Central에서 배포되며, Gradle에서는 다음과 같이 �
 
 ```kotlin
 dependencies {
-    implementation("io.github.boozilla:cqengine:3.6.2")
+    implementation("io.github.boozilla:cqengine:3.6.1")
 }
 ```
 
@@ -18,7 +18,7 @@ Maven에서는 다음과 같이 추가할 수 있습니다.
 <dependency>
     <groupId>io.github.boozilla</groupId>
     <artifactId>cqengine</artifactId>
-    <version>3.6.2</version>
+    <version>3.6.1</version>
 </dependency>
 ```
 

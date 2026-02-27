@@ -21,9 +21,3 @@
 - [속성 자동 생성](AutoGenerateAttributes)
 - [기타 JVM 언어](OtherJVMLanguages)
 - [자주 묻는 질문](FrequentlyAskedQuestions)
-
-## 운영/릴리즈
-
-- [다운로드](Downloads)
-- [릴리스 노트](ReleaseNotes)
-- [3.6.2 업그레이드 가이드](UpgradeGuide-3.6.2)

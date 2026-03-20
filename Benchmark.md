@@ -296,26 +296,26 @@ xychart-beta
 
 **벤치마크 결과**
 
-  * `초당 쿼리`: `boozilla/cqengine` 466 / `npgall/cqengine` 556
-  * `쿼리당 지연 시간`: `boozilla/cqengine` 2145.440 마이크로초 / `npgall/cqengine` 1800.054 마이크로초
-  * `단순 반복 대비`: `boozilla/cqengine` 에서는 단순 반복이 62.41% 더 빠름 / `npgall/cqengine` 에서는 단순 반복이 56.61% 더 빠름
-  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 70.51% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 64.85% 더 빠름
+  * `초당 쿼리`: `boozilla/cqengine` 690 / `npgall/cqengine` 556
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 1448.942 마이크로초 / `npgall/cqengine` 1800.054 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 에서는 단순 반복이 46.37% 더 빠름 / `npgall/cqengine` 에서는 단순 반복이 56.61% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 55.37% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 64.85% 더 빠름
 
 **차트 데이터**
 
 | **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
 |:--|--:|--:|
-| 단순 반복 | 806.375 | 781.104 |
-| 최적화된 반복 | 632.604 | 632.680 |
-| CQEngine | 2145.440 | 1800.054 |
-| CQEngine 통계 | 2147.060 | 1722.196 |
+| 단순 반복 | 777.080 | 781.104 |
+| 최적화된 반복 | 646.601 | 632.680 |
+| CQEngine | 1448.942 | 1800.054 |
+| CQEngine 통계 | 1389.844 | 1722.196 |
 
 ```mermaid
 xychart-beta
     title "No Indexes: 모델 Focus 조회"
     x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
-    y-axis "마이크로초" 0 --> 2200
-    bar "boozilla/cqengine" [806.375, 632.604, 2145.440, 2147.060]
+    y-axis "마이크로초" 0 --> 1900
+    bar "boozilla/cqengine" [777.080, 646.601, 1448.942, 1389.844]
     bar "npgall/cqengine" [781.104, 632.680, 1800.054, 1722.196]
 ```
 

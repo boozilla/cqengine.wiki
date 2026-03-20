@@ -33,6 +33,8 @@ CQEngine의 조회 성능(지연 시간)을 두 가지 반복 방식인 _단순 
 
 이 문서의 조회 벤치마크 현재 수치는 2026-03-20 기준 macOS 26.3, Apple M1 Max(10코어, 32GB RAM), Azul OpenJDK 25.0.2 LTS 환경에서 수행했습니다. 조회 벤치마크는 워밍업 10,000회 후 측정 10,000회로 실행했고, 각 측정 전에 가비지 컬렉션을 수행했습니다. 벤치마크 프레임워크 로직의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/)와 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/BenchmarkRunner.java)에서 확인할 수 있습니다. 개별 테스트 소스 코드는 아래 각 테스트 항목에서 참조합니다.
 
+`BenchmarkRunner`와 `IndexingBenchmarkRunner`는 이제 `--task`, `--warmup`, `--measurement` 인자를 지원합니다. 전체 스위트를 다 돌리지 않고도 특정 benchmark task만 빠르게 재측정할 수 있어, 이 문서의 후속 성능 검증에도 동일한 러너를 그대로 사용했습니다.
+
 아래 각 결과에는 `boozilla/cqengine` 현재 측정값과, 같은 머신에서 다시 측정한 `npgall/cqengine` 비교 수치를 함께 표기합니다. 즉 비교 열도 현재 문서와 동일한 macOS 26.3 / Apple M1 Max / Azul OpenJDK 25.0.2 LTS 환경에서 재측정한 값입니다.
 
 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/benchmark-results.ods)에서 확인할 수 있습니다.

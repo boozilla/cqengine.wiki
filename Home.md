@@ -2,6 +2,9 @@
 
 CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와 실전 체크리스트를 중심으로 구성한 홈입니다.
 
+> 참고: primary key가 설정된 persistence는 CQEngine에서 객체 identity와 기본 결과 순서를 함께 정의합니다.
+> 명시적 `orderBy(...)`가 없으면 top-level `retrieve(...)`와 collection iteration은 primary ascending입니다.
+
 ## CQEngine가 잘 맞는 상황
 
 - 메모리 기반 컬렉션 조회를 SQL처럼 선언적으로 다루고 싶을 때
@@ -15,6 +18,7 @@ CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와
 | 개념 이해 | [반복의 한계](TheLimitsOfIteration) | [벤치마크](Benchmark) |
 | 운영 안정성 | [트랜잭션 격리(MVCC)](TransactionIsolation) | [JOIN 수행](Joins) |
 | 성능 튜닝 | [정렬 전략](OrderingStrategies) | [병합 전략](MergeStrategies), [중복 제거 전략](DeduplicationStrategies), [인덱스 양자화](IndexQuantization) |
+| 데이터 식별/기본 순서 | [정렬 전략](OrderingStrategies) | [트랜잭션 격리(MVCC)](TransactionIsolation) |
 | 개발 생산성 | [람다 속성](LambdaAttributes) | [속성 자동 생성](AutoGenerateAttributes), [기타 JVM 언어](OtherJVMLanguages) |
 
 ## 첫 30분 추천 루트
@@ -30,6 +34,7 @@ CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와
 - 쿼리 패턴별로 필요한 인덱스가 준비되어 있는가
 - 정렬이 필요한 쿼리와 필터 중심 쿼리를 분리해 전략을 선택했는가
 - 중복 허용/중복 제거 정책을 쿼리 옵션에서 명시했는가
+- primary-keyed persistence를 쓸 컬렉션인지, 기본 순서를 primary ascending으로 받아들일 수 있는지 확인했는가
 - 오프힙/디스크 저장 시 역직렬화 비용을 고려해 병합 전략을 선택했는가
 
 ## 참고 문서

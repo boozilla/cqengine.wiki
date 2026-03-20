@@ -44,7 +44,23 @@ finally {
 
 ## 동일 객체를 원자적으로 교체하기 ##
 
-기존 객체를 실질적으로 _동일한 객체_의 새 버전으로 교체하려면, [JavaDoc](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/TransactionalIndexedCollection.html)에서 설명하듯 객체에 숨겨진 버전 필드를 추가해야 합니다.
+기존 객체를 실질적으로 _동일한 객체_의 새 버전으로 교체하는 방법은 persistence 설정에 따라 달라집니다.
+
+* primary-keyed persistence를 사용하는 경우:
+  * remove 집합과 add 집합 양쪽에 같은 primary key를 넣어 교체를 표현할 수 있습니다.
+  * CQEngine은 이를 primary key 기준 원자적 replacement로 처리하므로, 숨겨진 버전 필드를 추가할 필요가 없습니다.
+* primary-keyed persistence를 사용하지 않는 경우:
+  * remove 집합과 add 집합은 여전히 `equals()` 기준으로 disjoint여야 합니다.
+  * 이 경우에만 [JavaDoc](https://javadoc.io/doc/io.github.boozilla/cqengine/latest/com/googlecode/cqengine/TransactionalIndexedCollection.html)에서 설명하는 숨겨진 버전 필드 방식이 필요합니다.
+
+예를 들어 primary key가 `Car.CAR_ID`인 컬렉션에서는 다음과 같은 교체가 가능합니다.
+
+```java
+IndexedCollection<Car> cars =
+        new TransactionalIndexedCollection<Car>(Car.class, OnHeapPersistence.onPrimaryKey(Car.CAR_ID));
+
+cars.update(asList(oldCar), asList(updatedCarWithSameCarId));
+```
 
 # MVCC 없이 트랜잭션 격리 #
 

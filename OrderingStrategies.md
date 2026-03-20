@@ -3,6 +3,17 @@
 결과를 조회할 때의 오버헤드와 결과를 정렬할 때의 오버헤드 사이에는 종종 트레이드오프가 존재합니다.
 그래서 CQEngine은 아래에 설명된 대로, 오버헤드를 최소화하기 위한 다양한 전략을 지원합니다.
 
+## primary-keyed persistence의 기본 정렬 계약 ##
+
+컬렉션의 persistence가 primary key로 구성되어 있으면, CQEngine은 그 primary key를 기본 정렬 기준으로도 사용합니다.
+
+* top-level `retrieve(query)`에 명시적 `orderBy(...)`가 없으면 결과는 primary ascending입니다.
+* collection iteration 역시 primary ascending입니다.
+* 명시적 `orderBy(...)`는 항상 이 기본 순서보다 우선합니다.
+* primary key가 없는 persistence는 기존처럼 기본 순서를 보장하지 않습니다.
+
+이 문서의 나머지 내용은 명시적 정렬 요청(`orderBy(...)`)이 있을 때 CQEngine이 어떤 실행 전략을 사용할지 설명합니다.
+
 ## 정렬 전략: _materialize_ ##
 
 기본적으로 CQEngine은 결과 정렬에 _materialize_ 전략을 사용합니다.

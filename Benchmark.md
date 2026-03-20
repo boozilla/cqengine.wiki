@@ -357,26 +357,26 @@ WHERE
 
 **벤치마크 결과**
 
-  * `초당 쿼리`: `boozilla/cqengine` 1,316 / `npgall/cqengine` 1,327
-  * `쿼리당 지연 시간`: `boozilla/cqengine` 760.146 마이크로초 / `npgall/cqengine` 753.779 마이크로초
-  * `단순 반복 대비`: `boozilla/cqengine` 10.13% 더 빠름 / `npgall/cqengine` 3.14% 더 빠름
-  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 15.85% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 12.99% 더 빠름
+  * `초당 쿼리`: `boozilla/cqengine` 1,482 / `npgall/cqengine` 1,327
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 674.800 마이크로초 / `npgall/cqengine` 753.779 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 47.80% 더 빠름 / `npgall/cqengine` 3.14% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 24.15% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 12.99% 더 빠름
 
 **차트 데이터**
 
 | **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
 |:--|--:|--:|
-| 단순 반복 | 837.180 | 777.478 |
-| 최적화된 반복 | 639.635 | 655.872 |
-| CQEngine | 760.146 | 753.779 |
-| CQEngine 통계 | 748.796 | 764.196 |
+| 단순 반복 | 997.320 | 777.478 |
+| 최적화된 반복 | 890.059 | 655.872 |
+| CQEngine | 674.800 | 753.779 |
+| CQEngine 통계 | 646.671 | 764.196 |
 
 ```mermaid
 xychart-beta
     title "비최적 인덱스: Toyota/Blue/3 Doors"
     x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
-    y-axis "마이크로초" 0 --> 850
-    bar "boozilla/cqengine" [837.180, 639.635, 760.146, 748.796]
+    y-axis "마이크로초" 0 --> 1000
+    bar "boozilla/cqengine" [997.320, 890.059, 674.800, 646.671]
     bar "npgall/cqengine" [777.478, 655.872, 753.779, 764.196]
 ```
 

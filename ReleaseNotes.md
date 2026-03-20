@@ -12,6 +12,9 @@
   * on-heap/off-heap/disk/wrapping persistence와 `TransactionalIndexedCollection`의 write path를 primary key 기준 replacement semantics로 정리했습니다.
     * same-primary update는 primary key 기준 원자적 replacement로 처리됩니다.
     * 동일 primary key를 공유하는 중복 객체는 single canonical object semantics로 정규화됩니다.
+  * 기존 persistence를 CQEngine API 기준 읽기 전용으로 노출하는 `ReadOnlyPersistence`를 추가했습니다.
+    * `ReadOnlyPersistence.around(...)`는 on-heap/off-heap/disk/wrapping persistence를 그대로 감쌀 수 있습니다.
+    * 조회, 인덱스 사용, primary-key ordering semantics는 유지하면서 `add/remove/update/clear`와 `iterator().remove()`를 차단합니다.
   * **Breaking change**
     * primary-keyed persistence의 순회 순서가 불특정 순서라고 가정하던 코드는 primary-key ascending 순서를 기준으로 검토해야 합니다.
     * 하나의 컬렉션에 같은 primary key를 가진 여러 객체를 동시에 저장하던 코드는 single-object semantics로 이관해야 합니다.

@@ -1,6 +1,8 @@
 # CQEngine 릴리스 노트 #
 
 ## 다음 릴리스 (Unreleased) ###
+
+## 버전 3.6.2 - 2026-03-20 ###
   * primary-keyed persistence의 기본 계약을 재정의했습니다.
     * primary key가 설정된 컬렉션은 이제 primary key를 canonical identity로 사용합니다.
     * collection iteration과 top-level `retrieve(...)`는 명시적 `orderBy(...)`가 없으면 primary-key ascending을 기본 순서로 사용합니다.

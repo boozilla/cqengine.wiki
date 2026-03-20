@@ -31,7 +31,9 @@ CQEngine의 조회 성능(지연 시간)을 두 가지 반복 방식인 _단순 
 
 벤치마크는 100,000대 차량 컬렉션을 생성하므로, 예를 들어 그중 30,000대는 Ford 제조 차량이며, 10,000대는 정확히 Ford Focus 모델이고, 이들은 컬렉션 전체에 고르게 분포합니다.
 
-벤치마크는 OS X 10.7.4 및 Java 1.6.0\_26이 실행되는 1.8GHz Intel Core i7 Apple 머신에서 수행되었습니다. 모든 벤치마크는 워밍업으로 10,000회 실행한 뒤, 측정을 위해 다시 10,000회 실행했습니다. 각 측정 전에 가비지 컬렉션을 수행했습니다. 벤치마크 프레임워크 로직의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/)와 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/BenchmarkRunner.java)에서 확인할 수 있습니다. 개별 테스트 소스 코드는 아래 각 테스트 항목에서 참조합니다.
+이 문서의 조회 벤치마크 현재 수치는 2026-03-20 기준 macOS 26.3, Apple M1 Max(10코어, 32GB RAM), Azul OpenJDK 25.0.2 LTS 환경에서 수행했습니다. 조회 벤치마크는 워밍업 10,000회 후 측정 10,000회로 실행했고, 각 측정 전에 가비지 컬렉션을 수행했습니다. 벤치마크 프레임워크 로직의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/testutil/)와 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/benchmark/BenchmarkRunner.java)에서 확인할 수 있습니다. 개별 테스트 소스 코드는 아래 각 테스트 항목에서 참조합니다.
+
+아래 각 결과에는 `boozilla/cqengine` 현재 측정값과, 같은 머신에서 다시 측정한 `npgall/cqengine` 비교 수치를 함께 표기합니다. 즉 비교 열도 현재 문서와 동일한 macOS 26.3 / Apple M1 Max / Azul OpenJDK 25.0.2 LTS 환경에서 재측정한 값입니다.
 
 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/benchmark-results.ods)에서 확인할 수 있습니다.
 
@@ -39,7 +41,7 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 이 결과에서 CQEngine이 기준선이며, _"as fast as"_ 가 아니라 _"faster"_ 를 사용한 점에 유의하십시오. 예를 들어 CQEngine이 반복보다 1600% 더 빠르다고 하면, 단위 시간당 반복보다 1600% _더 많은_ 요청을 처리한다는 의미입니다(즉 1700%, 다시 말해 17배 _as fast_ 입니다).
 
-이 벤치마크는 처리량이 아니라 지연 시간을 측정하기 위해 단일 스레드로 실행되었고, 1.8GHz CPU 코어 하나만 사용했습니다. CQEngine이 지원하는 멀티스레드 접근을 사용하면 처리량이 훨씬 높아질 것이므로, **처리량 수치는 코어 수(최대)만큼 크게 과소평가되어 있습니다**.
+이 벤치마크는 처리량이 아니라 지연 시간을 측정하기 위해 단일 스레드로 실행되었고, CPU 코어 하나만 사용했습니다. CQEngine이 지원하는 멀티스레드 접근을 사용하면 처리량이 훨씬 높아질 것이므로, **처리량 수치는 코어 수(최대)만큼 크게 과소평가되어 있습니다**.
 
 # 벤치마크 및 결과 #
 
@@ -59,12 +61,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 2,967,359 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 0.337 마이크로초**
-  * CQEngine은 단순 반복보다 **778473.29% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **751179.23% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 12,048,193 / `npgall/cqengine` 4,000,000
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 0.083 마이크로초 / `npgall/cqengine` 0.250 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 820748.19% 더 빠름 / `npgall/cqengine` 280053.20% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 766681.93% 더 빠름 / `npgall/cqengine` 279848.00% 더 빠름
 
-![unique-index-carid.png](images/unique-index-carid.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 681.304 | 700.383 |
+| 최적화된 반복 | 636.429 | 699.870 |
+| CQEngine | 0.083 | 0.250 |
+| CQEngine 통계 | 0.087 | 0.238 |
+
+```mermaid
+xychart-beta
+    title "UniqueIndex: 고유 키로 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 750
+    bar "boozilla/cqengine" [681.304, 636.429, 0.083, 0.087]
+    bar "npgall/cqengine" [700.383, 699.870, 0.250, 0.238]
+```
 
 
 ---
@@ -82,12 +100,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 1,256 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 795.942 마이크로초**
-  * CQEngine은 단순 반복보다 **423.17% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **241.83% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 3,329 / `npgall/cqengine` 3,206
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 300.385 마이크로초 / `npgall/cqengine` 311.917 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 294.97% 더 빠름 / `npgall/cqengine` 260.95% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 129.08% 더 빠름 / `npgall/cqengine` 108.27% 더 빠름
 
-![hash-index-manufacturer-ford.png](images/hash-index-manufacturer-ford.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 1186.428 | 1125.870 |
+| 최적화된 반복 | 688.130 | 649.636 |
+| CQEngine | 300.385 | 311.917 |
+| CQEngine 통계 | 0.159 | 0.349 |
+
+```mermaid
+xychart-beta
+    title "HashIndex: 제조사 Ford 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 1200
+    bar "boozilla/cqengine" [1186.428, 688.130, 300.385, 0.159]
+    bar "npgall/cqengine" [1125.870, 649.636, 311.917, 0.349]
+```
 
 
 ---
@@ -105,12 +139,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 4,341 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 230.361 마이크로초**
-  * CQEngine은 단순 반복보다 **1627.06% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **1324.17% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 11,943 / `npgall/cqengine` 11,707
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 83.730 마이크로초 / `npgall/cqengine` 85.420 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 855.06% 더 빠름 / `npgall/cqengine` 782.54% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 696.01% 더 빠름 / `npgall/cqengine` 664.65% 더 빠름
 
-![hash-index-model-focus.png](images/hash-index-model-focus.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 799.675 | 753.866 |
+| 최적화된 반복 | 666.503 | 653.167 |
+| CQEngine | 83.730 | 85.420 |
+| CQEngine 통계 | 0.158 | 0.358 |
+
+```mermaid
+xychart-beta
+    title "HashIndex: 모델 Focus 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 800
+    bar "boozilla/cqengine" [799.675, 666.503, 83.730, 0.158]
+    bar "npgall/cqengine" [753.866, 653.167, 85.420, 0.358]
+```
 
 
 ---
@@ -129,12 +179,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 1,478 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 676.763 마이크로초**
-  * CQEngine은 단순 반복보다 **506.08% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **325.89% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 5,059 / `npgall/cqengine` 5,017
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 197.678 마이크로초 / `npgall/cqengine` 199.327 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 393.84% 더 빠름 / `npgall/cqengine` 344.59% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 210.08% 더 빠름 / `npgall/cqengine` 219.91% 더 빠름
 
-![navigable-index-price-between.png](images/navigable-index-price-between.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 976.206 | 886.184 |
+| 최적화된 반복 | 612.966 | 637.659 |
+| CQEngine | 197.678 | 199.327 |
+| CQEngine 통계 | 0.243 | 0.374 |
+
+```mermaid
+xychart-beta
+    title "NavigableIndex: 가격 범위 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 1000
+    bar "boozilla/cqengine" [976.206, 612.966, 197.678, 0.243]
+    bar "npgall/cqengine" [886.184, 637.659, 199.327, 0.374]
+```
 
 
 ---
@@ -152,12 +218,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 2,788 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 358.622 마이크로초**
-  * CQEngine은 단순 반복보다 **1357.81% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **1110.12% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 8,816 / `npgall/cqengine` 8,248
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 113.430 마이크로초 / `npgall/cqengine` 121.248 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 612.68% 더 빠름 / `npgall/cqengine` 552.77% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 466.74% 더 빠름 / `npgall/cqengine` 436.04% 더 빠름
 
-![radix-tree-index-model-starts-with-p.png](images/radix-tree-index-model-starts-with-p.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 808.396 | 791.468 |
+| 최적화된 반복 | 642.851 | 649.935 |
+| CQEngine | 113.430 | 121.248 |
+| CQEngine 통계 | 0.317 | 0.356 |
+
+```mermaid
+xychart-beta
+    title "RadixTreeIndex: prefix 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 850
+    bar "boozilla/cqengine" [808.396, 642.851, 113.430, 0.317]
+    bar "npgall/cqengine" [791.468, 649.935, 121.248, 0.356]
+```
 
 
 ---
@@ -175,12 +257,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 3,053 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 327.574 마이크로초**
-  * CQEngine은 단순 반복보다 **1860.53% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **1605.31% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 8,831 / `npgall/cqengine` 8,162
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 113.237 마이크로초 / `npgall/cqengine` 122.512 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 745.47% 더 빠름 / `npgall/cqengine` 649.49% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 582.64% 더 빠름 / `npgall/cqengine` 539.44% 더 빠름
 
-![suffix-tree-index-model-contains-g.png](images/suffix-tree-index-model-contains-g.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 957.380 | 918.216 |
+| 최적화된 반복 | 772.997 | 783.388 |
+| CQEngine | 113.237 | 122.512 |
+| CQEngine 통계 | 0.457 | 0.497 |
+
+```mermaid
+xychart-beta
+    title "SuffixTreeIndex: contains 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 1000
+    bar "boozilla/cqengine" [957.380, 772.997, 113.237, 0.457]
+    bar "npgall/cqengine" [918.216, 783.388, 122.512, 0.497]
+```
 
 
 ---
@@ -198,12 +296,28 @@ CQEngine은 전반적으로 _지연 평가(lazy evaluation)_ 를 사용하므로
 
 **벤치마크 결과**
 
-  * **초당 153 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 6524.906 마이크로초**
-  * **단순 반복**이 CQEngine보다 **43.21% 더 빠름**
-  * **최적화된 반복**이 CQEngine보다 **53.27% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 466 / `npgall/cqengine` 556
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 2145.440 마이크로초 / `npgall/cqengine` 1800.054 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 에서는 단순 반복이 62.41% 더 빠름 / `npgall/cqengine` 에서는 단순 반복이 56.61% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 70.51% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 64.85% 더 빠름
 
-![no-indexes-model-focus.png](images/no-indexes-model-focus.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 806.375 | 781.104 |
+| 최적화된 반복 | 632.604 | 632.680 |
+| CQEngine | 2145.440 | 1800.054 |
+| CQEngine 통계 | 2147.060 | 1722.196 |
+
+```mermaid
+xychart-beta
+    title "No Indexes: 모델 Focus 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 2200
+    bar "boozilla/cqengine" [806.375, 632.604, 2145.440, 2147.060]
+    bar "npgall/cqengine" [781.104, 632.680, 1800.054, 1722.196]
+```
 
 
 ---
@@ -243,12 +357,28 @@ WHERE
 
 **벤치마크 결과**
 
-  * **초당 848 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 1179.856 마이크로초**
-  * CQEngine은 단순 반복보다 **172.60% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **136.61% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 1,316 / `npgall/cqengine` 1,327
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 760.146 마이크로초 / `npgall/cqengine` 753.779 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 10.13% 더 빠름 / `npgall/cqengine` 3.14% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 에서는 최적화된 반복이 15.85% 더 빠름 / `npgall/cqengine` 에서는 최적화된 반복이 12.99% 더 빠름
 
-![non-optimal-indexes-manufacturer-color-doors.png](images/non-optimal-indexes-manufacturer-color-doors.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 837.180 | 777.478 |
+| 최적화된 반복 | 639.635 | 655.872 |
+| CQEngine | 760.146 | 753.779 |
+| CQEngine 통계 | 748.796 | 764.196 |
+
+```mermaid
+xychart-beta
+    title "비최적 인덱스: Toyota/Blue/3 Doors"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 850
+    bar "boozilla/cqengine" [837.180, 639.635, 760.146, 748.796]
+    bar "npgall/cqengine" [777.478, 655.872, 753.779, 764.196]
+```
 
 
 ---
@@ -264,12 +394,28 @@ WHERE
 
 **벤치마크 결과**
 
-  * **초당 4,735 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 211.196 마이크로초**
-  * CQEngine은 단순 반복보다 **1625.70% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **1283.20% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 11,923 / `npgall/cqengine` 11,745
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 83.871 마이크로초 / `npgall/cqengine` 85.142 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 862.47% 더 빠름 / `npgall/cqengine` 848.00% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 656.36% 더 빠름 / `npgall/cqengine` 680.57% 더 빠름
 
-![compound-index-manufacturer-color-doors.png](images/compound-index-manufacturer-color-doors.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 807.235 | 807.146 |
+| 최적화된 반복 | 634.366 | 664.593 |
+| CQEngine | 83.871 | 85.142 |
+| CQEngine 통계 | 0.170 | 0.289 |
+
+```mermaid
+xychart-beta
+    title "CompoundIndex: Toyota/Blue/3 Doors"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 850
+    bar "boozilla/cqengine" [807.235, 634.366, 83.871, 0.170]
+    bar "npgall/cqengine" [807.146, 664.593, 85.142, 0.289]
+```
 
 
 ---
@@ -303,12 +449,28 @@ WHERE
 
 **벤치마크 결과**
 
-  * **초당 4,796 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 208.515 마이크로초**
-  * CQEngine은 단순 반복보다 **1607.43% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **1299.96% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 12,000 / `npgall/cqengine` 11,841
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 83.330 마이크로초 / `npgall/cqengine` 84.454 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 886.37% 더 빠름 / `npgall/cqengine` 841.83% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 685.43% 더 빠름 / `npgall/cqengine` 669.81% 더 빠름
 
-![standing-query-index-manufacturer-color-doors.png](images/standing-query-index-manufacturer-color-doors.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 821.942 | 795.415 |
+| 최적화된 반복 | 654.495 | 650.133 |
+| CQEngine | 83.330 | 84.454 |
+| CQEngine 통계 | 0.034 | 0.231 |
+
+```mermaid
+xychart-beta
+    title "StandingQueryIndex: Toyota/Blue/not 5 Doors"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 850
+    bar "boozilla/cqengine" [821.942, 654.495, 83.330, 0.034]
+    bar "npgall/cqengine" [795.415, 650.133, 84.454, 0.231]
+```
 
 
 ---
@@ -326,12 +488,28 @@ WHERE
 
 **벤치마크 결과**
 
-  * **초당 1,639,344 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 0.61 마이크로초**
-  * CQEngine은 단순 반복보다 **481984.43% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **467645.90% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 3,521,127 / `npgall/cqengine` 2,386,635
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 0.284 마이크로초 / `npgall/cqengine` 0.419 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 227560.21% 더 빠름 / `npgall/cqengine` 155673.27% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 224304.23% 더 빠름 / `npgall/cqengine` 155051.55% 더 빠름
 
-![quantized-hash-index-unique-carid.png](images/quantized-hash-index-unique-carid.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 646.555 | 652.690 |
+| 최적화된 반복 | 637.308 | 650.085 |
+| CQEngine | 0.284 | 0.419 |
+| CQEngine 통계 | 0.259 | 0.415 |
+
+```mermaid
+xychart-beta
+    title "Quantized HashIndex: 고유 키 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 700
+    bar "boozilla/cqengine" [646.555, 637.308, 0.284, 0.259]
+    bar "npgall/cqengine" [652.690, 650.085, 0.419, 0.415]
+```
 
 
 ---
@@ -349,12 +527,28 @@ WHERE
 
 **벤치마크 결과**
 
-  * **초당 1,116,071 쿼리** (단일 1.8GHz CPU 코어 기준)
-  * **쿼리당 0.896 마이크로초**
-  * CQEngine은 단순 반복보다 **330187.50% 더 빠름**
-  * CQEngine은 최적화된 반복보다 **325727.79% 더 빠름**
+  * `초당 쿼리`: `boozilla/cqengine` 2,087,683 / `npgall/cqengine` 744,602
+  * `쿼리당 지연 시간`: `boozilla/cqengine` 0.479 마이크로초 / `npgall/cqengine` 1.343 마이크로초
+  * `단순 반복 대비`: `boozilla/cqengine` 135041.54% 더 빠름 / `npgall/cqengine` 48090.69% 더 빠름
+  * `최적화된 반복 대비`: `boozilla/cqengine` 134618.79% 더 빠름 / `npgall/cqengine` 48082.20% 더 빠름
 
-![quantized-navigable-index-carid-between.png](images/quantized-navigable-index-carid-between.png)
+**차트 데이터**
+
+| **접근 방식** | **boozilla/cqengine** | **npgall/cqengine** |
+|:--|--:|--:|
+| 단순 반복 | 647.328 | 647.201 |
+| 최적화된 반복 | 645.303 | 647.087 |
+| CQEngine | 0.479 | 1.343 |
+| CQEngine 통계 | 0.413 | 1.290 |
+
+```mermaid
+xychart-beta
+    title "Quantized NavigableIndex: carId 범위 조회"
+    x-axis ["단순 반복", "최적화된 반복", "CQEngine", "CQEngine 통계"]
+    y-axis "마이크로초" 0 --> 700
+    bar "boozilla/cqengine" [647.328, 645.303, 0.479, 0.413]
+    bar "npgall/cqengine" [647.201, 647.087, 1.343, 1.290]
+```
 
 
 ---
@@ -366,7 +560,9 @@ WHERE
 
 이 벤치마크의 소스 코드는 [여기](https://github.com/boozilla/cqengine/blob/main/src/test/java/com/googlecode/cqengine/indexingbenchmark/)에서 확인할 수 있습니다. 벤치마크의 원본 탭 구분 출력은 스프레드시트 [여기](documents/indexing-benchmark-results.ods)에서 확인할 수 있습니다.
 
-이 벤치마크는 위 방법론 섹션과 동일한 방법으로, 같은 1.8GHz Apple 머신에서 수행되었습니다.
+이 인덱싱 벤치마크 현재 수치는 같은 macOS 26.3 / Apple M1 Max / Azul OpenJDK 25.0.2 LTS 환경에서 수행했습니다. 이 섹션은 워밍업 50회 후 측정 50회로 실행했습니다.
+
+아래 표에는 `boozilla/cqengine` 현재 수치와, 같은 머신에서 `v3.6.1` 태그로 다시 측정한 `npgall/cqengine` 비교 수치를 함께 표기합니다.
 
 벤치마크는 100,000개의 자동차 객체 컬렉션으로 실행되었으며, 컬렉션에 대해 아래 인덱스 유형들을 구축하는 데 걸리는 시간을 측정했습니다.
 
@@ -376,25 +572,34 @@ WHERE
 
 **결과**
 
-| **인덱스** | **100,000개 객체 컬렉션 인덱싱 시간(마이크로초)** | **객체당 마이크로초** | **초당 삽입 수(단일 1.8GHz 코어)** |
-|:----------|:----------------------------------------------------|:----------------------------|:--------------------------------------------|
-| CarId의 `UniqueIndex` | 24032.8                                             | 0.24                        | 4,166,667                                   |
-| CarId의 `HashIndex` | 874702.26                                           | 8.747                       | 114,324                                     |
-| CarId의 양자화 `HashIndex` (압축 계수 10) | 85204.84                                            | 0.852                       | 1,173,709                                   |
-| Manufacturer의 `HashIndex` | 28487.08                                            | 0.284                       | 3,521,127                                   |
-| Model의 `HashIndex` | 27310.68                                            | 0.273                       | 3,663,004                                   |
-| Manufacturer, Color, Doors의 `CompoundIndex` | 109761.58                                           | 1.097                       | 911,577                                     |
-| Price의 `NavigableIndex` | 30393.94                                            | 0.303                       | 3,300,330                                   |
-| Model의 `RadixTreeIndex` | 58100.02                                            | 0.581                       | 1,721,170                                   |
-| Model의 `SuffixTreeIndex` | 27386.04                                            | 0.273                       | 3,663,004                                   |
+| **인덱스** | **컬렉션 전체(boozilla, 마이크로초)** | **컬렉션 전체(npgall, 마이크로초)** | **객체당(boozilla, 마이크로초)** | **객체당(npgall, 마이크로초)** | **초당 삽입 수(boozilla)** | **초당 삽입 수(npgall)** |
+|:----------|--:|--:|--:|--:|--:|--:|
+| CarId의 `UniqueIndex` | 5726.597 | 6377.805 | 0.057 | 0.063 | 17,543,860 | 15,873,016 |
+| CarId의 `HashIndex` | 14843.592 | 13475.433 | 0.148 | 0.134 | 6,756,757 | 7,462,687 |
+| CarId의 양자화 `HashIndex` (압축 계수 10) | 5060.580 | 5340.712 | 0.050 | 0.053 | 20,000,000 | 18,867,925 |
+| Manufacturer의 `HashIndex` | 6912.371 | 7333.623 | 0.069 | 0.073 | 14,492,754 | 13,698,630 |
+| Model의 `HashIndex` | 5966.654 | 6216.864 | 0.059 | 0.062 | 16,949,153 | 16,129,032 |
+| Manufacturer, Color, Doors의 `CompoundIndex` | 21206.110 | 22657.958 | 0.212 | 0.226 | 4,716,981 | 4,424,779 |
+| Price의 `NavigableIndex` | 8084.673 | 7296.102 | 0.080 | 0.072 | 12,500,000 | 13,888,889 |
+| Model의 `RadixTreeIndex` | 10452.661 | 12549.505 | 0.104 | 0.125 | 9,615,385 | 8,000,000 |
+| Model의 `SuffixTreeIndex` | 6193.656 | 6161.869 | 0.061 | 0.061 | 16,393,443 | 16,393,443 |
+
+```mermaid
+xychart-beta
+    title "인덱싱 시간 비교(100,000개 컬렉션, 마이크로초)"
+    x-axis ["Unique", "Hash(CarId)", "QHash(CarId)", "Hash(Manufacturer)", "Hash(Model)", "Compound", "Navigable", "Radix", "Suffix"]
+    y-axis "마이크로초" 0 --> 23000
+    bar "boozilla/cqengine" [5726.597, 14843.592, 5060.580, 6912.371, 5966.654, 21206.110, 8084.673, 10452.661, 6193.656]
+    bar "npgall/cqengine" [6377.805, 13475.433, 5340.712, 7333.623, 6216.864, 22657.958, 7296.102, 12549.505, 6161.869]
+```
 
 **주요 관찰**
 
-  * 연관 속성이 객체별 고유값이고 고유 인덱스를 사용할 때, 100,000개 객체 대량 인덱싱에 24밀리초가 걸립니다(단일 1.8GHz CPU 코어에서 초당 4,166,667 삽입)
-  * 연관 속성이 객체별 고유값이지만 비고유 인덱스를 사용할 때(최악의 경우), 100,000개 객체 대량 인덱싱에 875밀리초가 걸립니다
-  * 비고유 인덱스를 사용하고 연관 속성의 고유값 종류가 컬렉션 전체에서 10개뿐일 때, 100,000개 객체 대량 인덱싱에 27밀리초가 걸립니다
+  * 연관 속성이 객체별 고유값이고 고유 인덱스를 사용할 때, 100,000개 객체 대량 인덱싱은 `boozilla/cqengine` 약 5.7밀리초 / `npgall/cqengine` 약 6.4밀리초입니다
+  * 연관 속성이 객체별 고유값이지만 비고유 인덱스를 사용할 때(최악의 경우), 100,000개 객체 대량 인덱싱은 `boozilla/cqengine` 약 14.8밀리초 / `npgall/cqengine` 약 13.5밀리초입니다
+  * 비고유 인덱스를 사용하고 연관 속성의 고유값 종류가 컬렉션 전체에서 10개뿐일 때, 100,000개 객체 대량 인덱싱은 `boozilla/cqengine` 약 6.0밀리초 / `npgall/cqengine` 약 6.2밀리초입니다
   * 비고유 인덱스에서는 인덱싱 속도가 인덱스를 구축한 속성의 고유값 개수와 밀접하게 상관됩니다
   * 비고유 인덱스에 Quantizer를 제공하면 인덱스에 필요한 고유 엔트리 수가 줄어들어, 인덱스 구축 시간이 크게 감소합니다
   * 인덱싱 속도는 Quantizer에 제공한 압축 계수에 대체로 비례해 증가합니다
-  * 기존 인덱스에 개별 객체를 추가/제거하는 데에는 수백 나노초 정도가 걸립니다
+  * 기존 인덱스에 개별 객체를 추가/제거하는 데에는 대체로 수십~수백 나노초 정도가 걸립니다
   * 전반적으로 CQEngine은 인덱스 구축에서 매우 낮은 지연 시간을 보입니다

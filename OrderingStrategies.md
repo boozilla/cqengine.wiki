@@ -9,6 +9,7 @@
 
 * top-level `retrieve(query)`에 명시적 `orderBy(...)`가 없으면 결과는 primary ascending입니다.
 * collection iteration 역시 primary ascending입니다.
+* ordered backing index를 제공하는 primary-keyed persistence에서는 이 기본 순서를 위해 매 쿼리마다 materialized sort를 다시 수행하지 않고, ordered source를 직접 순회하며 filtering합니다.
 * 명시적 `orderBy(...)`는 항상 이 기본 순서보다 우선합니다.
 * primary key가 없는 persistence는 기존처럼 기본 순서를 보장하지 않습니다.
 

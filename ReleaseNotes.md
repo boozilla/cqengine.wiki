@@ -4,6 +4,7 @@
   * primary-keyed persistence의 기본 계약을 재정의했습니다.
     * primary key가 설정된 컬렉션은 이제 primary key를 canonical identity로 사용합니다.
     * collection iteration과 top-level `retrieve(...)`는 명시적 `orderBy(...)`가 없으면 primary-key ascending을 기본 순서로 사용합니다.
+    * ordered backing index를 제공하는 primary-keyed persistence에서는 implicit primary ordering이 ordered source를 직접 재사용하므로, filtered query에서도 매 요청마다 materialized sort를 다시 수행하지 않습니다.
     * 명시적 `orderBy(...)`는 계속해서 기본 순서보다 우선합니다.
     * primary key가 없는 컬렉션은 여전히 기본 순서를 보장하지 않습니다.
   * on-heap/off-heap/disk/wrapping persistence와 `TransactionalIndexedCollection`의 write path를 primary key 기준 replacement semantics로 정리했습니다.

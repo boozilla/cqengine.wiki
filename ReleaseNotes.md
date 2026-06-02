@@ -2,6 +2,23 @@
 
 ## 다음 릴리스 (Unreleased) ###
 
+## 버전 3.6.3 - 2026-06-02 ###
+primary-keyed persistence를 사용하는 `ConcurrentIndexedCollection`에서 단일 객체를 더 직접적으로 조회할 수 있도록 `getByPrimaryKey(...)` API를 추가한 릴리스입니다.
+
+  * `ConcurrentIndexedCollection#getByPrimaryKey(Object primaryKey)`를 추가했습니다.
+    * 컬렉션 persistence에 설정된 primary key attribute를 사용해 단일 객체를 조회합니다.
+    * 해당 primary key의 객체가 없으면 `null`을 반환합니다.
+  * `ConcurrentIndexedCollection#getByPrimaryKey(Object primaryKey, QueryOptions queryOptions)`를 추가했습니다.
+    * 호출자가 기존 CQEngine `QueryOptions` 흐름을 유지하면서 primary key 조회를 수행할 수 있습니다.
+  * primary-keyed persistence 계약에 맞춘 오류 처리를 명확히 했습니다.
+    * primary key가 설정되지 않은 persistence에서는 `IllegalStateException`을 던집니다.
+    * 동일 primary key로 둘 이상의 객체가 조회되면 `NonUniqueObjectException`을 던져 데이터 불일치를 드러냅니다.
+  * 테스트를 추가했습니다.
+    * 정상 조회, 미존재 key 조회, `QueryOptions` 전달, primary key 미설정 컬렉션, non-unique 결과를 검증합니다.
+  * **호환성 참고**
+    * 기존 API 동작을 변경하지 않는 추가 API 릴리스입니다.
+    * `getByPrimaryKey(...)`는 primary key가 설정된 persistence에서만 사용할 수 있습니다.
+
 ## 버전 3.6.2 - 2026-03-20 ###
 primary-keyed persistence의 기본 계약을 다시 정의하고, 그 계약에 맞춰 ordering/materialization/query filtering 경로를 정리한 릴리스입니다. 같은 머신에서 다시 측정한 benchmark 기준으로, `npgall/cqengine` 대비 주요 조회 경로 회귀를 정리했고 일부 경로는 더 빨라졌습니다.
 

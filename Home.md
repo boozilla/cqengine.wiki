@@ -4,6 +4,7 @@ CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와
 
 > 참고: primary key가 설정된 persistence는 CQEngine에서 객체 identity와 기본 결과 순서를 함께 정의합니다.
 > 명시적 `orderBy(...)`가 없으면 top-level `retrieve(...)`와 collection iteration은 primary ascending입니다.
+> `ConcurrentIndexedCollection#getByPrimaryKey(...)`로 primary key 기반 단일 객체 조회를 직접 수행할 수 있습니다.
 > 기존 persistence를 CQEngine API 기준 읽기 전용으로 노출하려면 `ReadOnlyPersistence.around(...)`로 감쌀 수 있습니다.
 
 ## CQEngine가 잘 맞는 상황
@@ -36,6 +37,7 @@ CQEngine 위키를 빠르게 탐색할 수 있도록, 목적별 진입 경로와
 - 정렬이 필요한 쿼리와 필터 중심 쿼리를 분리해 전략을 선택했는가
 - 중복 허용/중복 제거 정책을 쿼리 옵션에서 명시했는가
 - primary-keyed persistence를 쓸 컬렉션인지, 기본 순서를 primary ascending으로 받아들일 수 있는지 확인했는가
+- primary key 기반 단일 조회가 필요하면 `ConcurrentIndexedCollection#getByPrimaryKey(...)`를 사용할 수 있는지 확인했는가
 - 기존 데이터 소스를 CQEngine API로 수정하면 안 되는 경우 `ReadOnlyPersistence`로 write path를 차단했는가
 - 오프힙/디스크 저장 시 역직렬화 비용을 고려해 병합 전략을 선택했는가
 
